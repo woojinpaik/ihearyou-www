@@ -1,0 +1,66 @@
+---
+import { locales, localeNames, type Locale } from '../../i18n/config';
+import { loadLocale, t } from '../../i18n/utils';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CTABanner from '../../components/CTABanner.astro';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
+}
+
+const locale = Astro.params.locale as Locale;
+const messages = await loadLocale(locale);
+
+// Languages without TTS
+const noTtsLocales = ['yue', 'kk', 'km', 'uz', 'xh', 'zu'];
+
+// Full language list sorted by display name
+const languageList = Object.entries(localeNames)
+  .map(([code, name]) => ({
+    code,
+    name,
+    hasTts: !noTtsLocales.includes(code),
+  }))
+  .sort((a, b) => a.name.localeCompare(b.name));
+---
+
+<BaseLayout
+  title={`${t(messages, 'languages_title')} — iHearYou`}
+  description={t(messages, 'languages_subtitle')}
+  locale={locale}
+  messages={messages}
+  canonicalPath="languages"
+>
+  <section class="py-16 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-16">
+        <h1 class="text-3xl sm:text-4xl font-bold text-gray-900">
+          {t(messages, 'languages_title')}
+        </h1>
+        <p class="mt-4 text-gray-500 text-lg max-w-2xl mx-auto">
+          {t(messages, 'languages_subtitle')}
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+        {languageList.map((lang) => (
+          <div class={`rounded-xl px-4 py-3 text-center border ${lang.hasTts ? 'bg-white border-gray-200' : 'bg-gray-50 border-gray-200'}`}>
+            <div class="font-medium text-gray-900 text-sm">{lang.name}</div>
+            <div class="flex items-center justify-center gap-1 mt-1">
+              <span class="text-xs text-green-600" title={t(messages, 'languages_stt')}>STT</span>
+              <span class="text-xs text-gray-300">|</span>
+              <span class={`text-xs ${lang.hasTts ? 'text-green-600' : 'text-gray-400'}`} title={lang.hasTts ? t(messages, 'languages_tts') : t(messages, 'languages_no_tts')}>
+                TTS{!lang.hasTts ? '*' : ''}
+              </span>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <p class="mt-8 text-center text-sm text-gray-400">
+        {t(messages, 'languages_all_include')}
+      </p>
+    </div>
+  </section>
+  <CTABanner messages={messages} />
+</BaseLayout>

@@ -1,0 +1,41 @@
+---
+export const prerender = false;
+
+import { locales, defaultLocale, langCodeMap, type Locale } from '../i18n/config';
+
+// Parse Accept-Language header
+function detectLocale(request: Request): Locale {
+  // Check cookie first
+  const cookieHeader = request.headers.get('cookie') || '';
+  const match = cookieHeader.match(/ihy-locale=([a-z-]+)/);
+  if (match) {
+    const cookieLocale = match[1] as Locale;
+    if ((locales as readonly string[]).includes(cookieLocale)) {
+      return cookieLocale;
+    }
+  }
+
+  // Parse Accept-Language
+  const acceptLang = request.headers.get('accept-language') || '';
+  const langs = acceptLang
+    .split(',')
+    .map((part) => {
+      const [lang, q] = part.trim().split(';q=');
+      return { lang: lang.toLowerCase().trim(), q: q ? parseFloat(q) : 1 };
+    })
+    .sort((a, b) => b.q - a.q);
+
+  for (const { lang } of langs) {
+    // Try exact match first (e.g. zh-cn, pt-br)
+    if (langCodeMap[lang]) return langCodeMap[lang];
+    // Try base language (e.g. zh from zh-cn)
+    const base = lang.split('-')[0];
+    if (langCodeMap[base]) return langCodeMap[base];
+  }
+
+  return defaultLocale as Locale;
+}
+
+const locale = detectLocale(Astro.request);
+return Astro.redirect(`/${locale}/`, 302);
+---

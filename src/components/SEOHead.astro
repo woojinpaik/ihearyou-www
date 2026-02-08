@@ -1,0 +1,80 @@
+---
+import { locales, defaultLocale, type Locale } from '../i18n/config';
+
+interface Props {
+  title: string;
+  description: string;
+  locale: Locale;
+  canonicalPath?: string;
+}
+
+const { title, description, locale, canonicalPath = '' } = Astro.props;
+const site = 'https://www.ihearyou.live';
+const canonical = `${site}/${locale}${canonicalPath ? '/' + canonicalPath : ''}/`;
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+
+<!-- hreflang tags -->
+{locales.map((loc) => {
+  const hrefLang = loc === 'zh-cn' ? 'zh-Hans' : loc === 'zh-tw' ? 'zh-Hant' : loc === 'pt-br' ? 'pt-BR' : loc;
+  const href = `${site}/${loc}${canonicalPath ? '/' + canonicalPath : ''}/`;
+  return <link rel="alternate" hreflang={hrefLang} href={href} />;
+})}
+<link rel="alternate" hreflang="x-default" href={`${site}/en${canonicalPath ? '/' + canonicalPath : ''}/`} />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={`${site}/logo.png`} />
+<meta property="og:site_name" content="iHearYou" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={`${site}/logo.png`} />
+
+<!-- Structured Data -->
+<script type="application/ld+json" set:html={JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "iHearYou",
+  "url": "https://www.ihearyou.live",
+  "applicationCategory": "CommunicationApplication",
+  "operatingSystem": "Web",
+  "description": description,
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Basic",
+      "price": "20.00",
+      "priceCurrency": "USD",
+      "billingIncrement": "P1M"
+    },
+    {
+      "@type": "Offer",
+      "name": "Plus",
+      "price": "40.00",
+      "priceCurrency": "USD",
+      "billingIncrement": "P1M"
+    },
+    {
+      "@type": "Offer",
+      "name": "Business",
+      "price": "400.00",
+      "priceCurrency": "USD",
+      "billingIncrement": "P1M"
+    }
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "iHearYou",
+    "url": "https://www.ihearyou.live",
+    "email": "support@ihearyou.live"
+  }
+})} />

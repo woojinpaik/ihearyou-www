@@ -1,0 +1,34 @@
+---
+import { locales, type Locale } from '../../i18n/config';
+import { loadLocale, t } from '../../i18n/utils';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import Problem from '../../components/Problem.astro';
+import HowItWorks from '../../components/HowItWorks.astro';
+import Features from '../../components/Features.astro';
+import UseCases from '../../components/UseCases.astro';
+import PricingOverview from '../../components/PricingOverview.astro';
+import CTABanner from '../../components/CTABanner.astro';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
+}
+
+const locale = Astro.params.locale as Locale;
+const messages = await loadLocale(locale);
+---
+
+<BaseLayout
+  title={t(messages, 'site_title')}
+  description={t(messages, 'site_description')}
+  locale={locale}
+  messages={messages}
+>
+  <Hero locale={locale} messages={messages} />
+  <Problem messages={messages} />
+  <HowItWorks messages={messages} />
+  <Features messages={messages} />
+  <UseCases messages={messages} />
+  <PricingOverview locale={locale} messages={messages} />
+  <CTABanner messages={messages} />
+</BaseLayout>

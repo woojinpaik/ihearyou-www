@@ -1,0 +1,116 @@
+---
+import { type Locale } from '../i18n/config';
+import { t } from '../i18n/utils';
+
+interface Props {
+  locale: Locale;
+  messages: Record<string, string>;
+}
+
+const { locale, messages } = Astro.props;
+const appUrl = 'https://translate.ihearyou.live';
+
+const plans = [
+  {
+    name: 'pricing_trial_name',
+    price: 'pricing_trial_price',
+    period: '',
+    features: ['pricing_trial_f1', 'pricing_trial_f2', 'pricing_trial_f3', 'pricing_trial_f4'],
+    cta: 'pricing_cta',
+    highlighted: false,
+  },
+  {
+    name: 'pricing_basic_name',
+    price: '$20',
+    period: 'pricing_per_month',
+    features: ['pricing_basic_f1', 'pricing_basic_f2', 'pricing_basic_f3', 'pricing_basic_f4'],
+    cta: 'pricing_cta',
+    highlighted: false,
+  },
+  {
+    name: 'pricing_plus_name',
+    price: '$40',
+    period: 'pricing_per_month',
+    features: ['pricing_plus_f1', 'pricing_plus_f2', 'pricing_plus_f3', 'pricing_plus_f4'],
+    cta: 'pricing_cta',
+    highlighted: true,
+    badge: 'pricing_plus_popular',
+  },
+  {
+    name: 'pricing_business_name',
+    price: '$400',
+    period: 'pricing_per_month',
+    features: ['pricing_business_f1', 'pricing_business_f2', 'pricing_business_f3', 'pricing_business_f4'],
+    cta: 'pricing_contact',
+    highlighted: false,
+  },
+];
+---
+
+<section class="py-20 bg-white" id="pricing">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-16">
+      <h2 class="text-3xl sm:text-4xl font-bold text-gray-900">
+        {t(messages, 'pricing_title')}
+      </h2>
+      <p class="mt-4 text-gray-500 text-lg">
+        {t(messages, 'pricing_subtitle')}
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {plans.map((plan) => (
+        <div class={`rounded-2xl p-6 flex flex-col ${plan.highlighted ? 'bg-primary-600 text-white ring-4 ring-primary-600/20 shadow-xl' : 'bg-white border border-gray-200 shadow-sm'}`}>
+          {plan.badge && (
+            <span class="inline-block self-start text-xs font-semibold bg-white text-primary-600 px-3 py-1 rounded-full mb-3">
+              {t(messages, plan.badge)}
+            </span>
+          )}
+          <h3 class={`text-lg font-semibold ${plan.highlighted ? 'text-white' : 'text-gray-900'}`}>
+            {t(messages, plan.name)}
+          </h3>
+          <div class="mt-4 flex items-baseline gap-1">
+            <span class="text-3xl font-bold">{plan.price === 'pricing_trial_price' ? t(messages, plan.price) : plan.price}</span>
+            {plan.period && <span class={`text-sm ${plan.highlighted ? 'text-primary-100' : 'text-gray-400'}`}>{t(messages, plan.period)}</span>}
+          </div>
+          <ul class={`mt-6 space-y-3 flex-1 text-sm ${plan.highlighted ? 'text-primary-50' : 'text-gray-600'}`}>
+            {plan.features.map((f) => (
+              <li class="flex items-start gap-2">
+                <svg class={`w-4 h-4 mt-0.5 shrink-0 ${plan.highlighted ? 'text-primary-200' : 'text-green-500'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>{t(messages, f)}</span>
+              </li>
+            ))}
+          </ul>
+          <a
+            href={plan.cta === 'pricing_contact' ? 'mailto:support@ihearyou.live' : `${appUrl}/signup`}
+            class={`mt-6 block text-center py-2.5 rounded-lg font-semibold text-sm transition-colors ${
+              plan.highlighted
+                ? 'bg-white text-primary-600 hover:bg-primary-50'
+                : 'bg-primary-600 text-white hover:bg-primary-700'
+            }`}
+          >
+            {t(messages, plan.cta)}
+          </a>
+        </div>
+      ))}
+    </div>
+
+    <!-- Per-session -->
+    <div class="mt-16 text-center">
+      <h3 class="text-xl font-semibold text-gray-900 mb-2">{t(messages, 'pricing_session_title')}</h3>
+      <p class="text-gray-500 mb-6">{t(messages, 'pricing_session_subtitle')}</p>
+      <div class="flex flex-col sm:flex-row justify-center gap-4 text-sm text-gray-700">
+        <span class="bg-gray-100 px-4 py-2 rounded-lg">{t(messages, 'pricing_session_2hr')}</span>
+        <span class="bg-gray-100 px-4 py-2 rounded-lg">{t(messages, 'pricing_session_4hr')}</span>
+        <span class="bg-gray-100 px-4 py-2 rounded-lg">{t(messages, 'pricing_session_8hr')}</span>
+      </div>
+    </div>
+
+    <!-- University note -->
+    <p class="mt-8 text-center text-sm text-gray-400">
+      {t(messages, 'pricing_university_note')}
+    </p>
+  </div>
+</section>

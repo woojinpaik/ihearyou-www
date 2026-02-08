@@ -1,0 +1,27 @@
+---
+import { locales, type Locale } from '../../i18n/config';
+import { loadLocale, t } from '../../i18n/utils';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PricingOverview from '../../components/PricingOverview.astro';
+import CTABanner from '../../components/CTABanner.astro';
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({ params: { locale } }));
+}
+
+const locale = Astro.params.locale as Locale;
+const messages = await loadLocale(locale);
+---
+
+<BaseLayout
+  title={`${t(messages, 'nav_pricing')} — iHearYou`}
+  description={t(messages, 'pricing_subtitle')}
+  locale={locale}
+  messages={messages}
+  canonicalPath="pricing"
+>
+  <div class="pt-8">
+    <PricingOverview locale={locale} messages={messages} />
+  </div>
+  <CTABanner messages={messages} />
+</BaseLayout>

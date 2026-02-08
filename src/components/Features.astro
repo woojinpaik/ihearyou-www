@@ -1,0 +1,39 @@
+---
+import { t } from '../i18n/utils';
+
+interface Props {
+  messages: Record<string, string>;
+}
+
+const { messages } = Astro.props;
+
+const features = [
+  { icon: '🌍', title: 'feature_languages_title', detail: 'feature_languages_detail' },
+  { icon: '⚡', title: 'feature_realtime_title', detail: 'feature_realtime_detail' },
+  { icon: '🎧', title: 'feature_listen_title', detail: 'feature_listen_detail' },
+  { icon: '🔗', title: 'feature_noapp_title', detail: 'feature_noapp_detail' },
+  { icon: '💰', title: 'feature_cost_title', detail: 'feature_cost_detail' },
+  { icon: '⚙️', title: 'feature_admin_title', detail: 'feature_admin_detail' },
+];
+---
+
+<section class="py-20 bg-gray-50">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <h2 class="text-3xl sm:text-4xl font-bold text-center text-gray-900 mb-16">
+      {t(messages, 'features_title')}
+    </h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+      {features.map((f) => (
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+          <div class="text-3xl mb-4">{f.icon}</div>
+          <h3 class="text-lg font-semibold text-gray-900 mb-2">
+            {t(messages, f.title)}
+          </h3>
+          <p class="text-gray-500 text-sm">
+            {t(messages, f.detail)}
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

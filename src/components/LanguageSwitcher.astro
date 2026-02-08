@@ -1,0 +1,42 @@
+---
+import { locales, localeNames, type Locale } from '../i18n/config';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const currentPath = Astro.url.pathname;
+// Extract the path after /{locale}/
+const pathAfterLocale = currentPath.replace(/^\/[^/]+/, '');
+---
+
+<div class="relative">
+  <select
+    id="lang-switcher"
+    class="appearance-none bg-gray-100 hover:bg-gray-200 text-sm rounded-lg px-3 py-2 pe-8 cursor-pointer border-0 focus:ring-2 focus:ring-primary-500"
+    data-path-suffix={pathAfterLocale}
+  >
+    {locales.map((loc) => (
+      <option value={loc} selected={loc === locale}>
+        {localeNames[loc]}
+      </option>
+    ))}
+  </select>
+  <svg class="absolute end-2 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+  </svg>
+</div>
+
+<script>
+  const sel = document.getElementById('lang-switcher') as HTMLSelectElement;
+  if (sel) {
+    sel.addEventListener('change', () => {
+      const locale = sel.value;
+      const suffix = sel.dataset.pathSuffix || '/';
+      // Set cookie for 1 year
+      document.cookie = `ihy-locale=${locale};path=/;max-age=${365 * 24 * 60 * 60};SameSite=Lax`;
+      window.location.href = `/${locale}${suffix}`;
+    });
+  }
+</script>

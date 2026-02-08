@@ -1,0 +1,41 @@
+---
+import { type Locale } from '../i18n/config';
+import { t } from '../i18n/utils';
+
+interface Props {
+  locale: Locale;
+  messages: Record<string, string>;
+}
+
+const { locale, messages } = Astro.props;
+const year = new Date().getFullYear().toString();
+---
+
+<footer class="bg-gray-50 border-t border-gray-200">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-8">
+      <div>
+        <img src="/logo.png" alt="iHearYou" class="h-8 w-auto mb-4" />
+        <p class="text-sm text-gray-500">
+          {t(messages, 'site_description')}
+        </p>
+      </div>
+      <div>
+        <h3 class="text-sm font-semibold text-gray-900 mb-3">{t(messages, 'footer_product')}</h3>
+        <ul class="space-y-2 text-sm text-gray-500">
+          <li><a href={`/${locale}/pricing/`} class="hover:text-gray-900">{t(messages, 'nav_pricing')}</a></li>
+          <li><a href={`/${locale}/languages/`} class="hover:text-gray-900">{t(messages, 'nav_languages')}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-sm font-semibold text-gray-900 mb-3">{t(messages, 'footer_contact')}</h3>
+        <ul class="space-y-2 text-sm text-gray-500">
+          <li><a href="mailto:support@ihearyou.live" class="hover:text-gray-900">support@ihearyou.live</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="mt-8 pt-8 border-t border-gray-200 text-center text-sm text-gray-400">
+      {t(messages, 'footer_copyright', { year })}
+    </div>
+  </div>
+</footer>

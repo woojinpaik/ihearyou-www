@@ -1,0 +1,36 @@
+---
+import { t } from '../i18n/utils';
+
+interface Props {
+  messages: Record<string, string>;
+}
+
+const { messages } = Astro.props;
+
+const cases = [
+  { icon: '🎓', title: 'usecase_university_title', detail: 'usecase_university_detail' },
+  { icon: '🏢', title: 'usecase_corporate_title', detail: 'usecase_corporate_detail' },
+  { icon: '🎤', title: 'usecase_conference_title', detail: 'usecase_conference_detail' },
+];
+---
+
+<section class="py-20 bg-white">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6">
+    <h2 class="text-3xl sm:text-4xl font-bold text-center text-gray-900 mb-16">
+      {t(messages, 'usecases_title')}
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      {cases.map((c) => (
+        <div class="bg-gradient-to-br from-primary-50 to-white rounded-2xl p-8 border border-primary-100">
+          <div class="text-4xl mb-4">{c.icon}</div>
+          <h3 class="text-xl font-semibold text-gray-900 mb-3">
+            {t(messages, c.title)}
+          </h3>
+          <p class="text-gray-600">
+            {t(messages, c.detail)}
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

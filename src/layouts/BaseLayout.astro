@@ -1,0 +1,41 @@
+---
+import { isRTL, type Locale, localeNames } from '../i18n/config';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import SEOHead from '../components/SEOHead.astro';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  locale: Locale;
+  messages: Record<string, string>;
+  canonicalPath?: string;
+}
+
+const { title, description, locale, messages, canonicalPath = '' } = Astro.props;
+const dir = isRTL(locale) ? 'rtl' : 'ltr';
+const lang = locale === 'zh-cn' ? 'zh-Hans' : locale === 'zh-tw' ? 'zh-Hant' : locale === 'pt-br' ? 'pt-BR' : locale;
+---
+
+<!doctype html>
+<html lang={lang} dir={dir} class="scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <SEOHead
+      title={title}
+      description={description}
+      locale={locale}
+      canonicalPath={canonicalPath}
+    />
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <Header locale={locale} messages={messages} />
+    <main class="flex-1">
+      <slot />
+    </main>
+    <Footer locale={locale} messages={messages} />
+  </body>
+</html>
